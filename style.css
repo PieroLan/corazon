@@ -1,0 +1,85 @@
+/* Colores Pasteles */
+:root {
+    --bg-color: #fdf2f8; /* Rosa muy pálido */
+    --card-bg: #ffffff;
+    --primary: #fbcfe8;  /* Rosa pastel */
+    --accent: #db2777;   /* Rosa fuerte para texto */
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    overflow: hidden; /* Para que los corazones no generen scroll */
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    text-align: center;
+    z-index: 10; /* Para que esté por encima de los corazones */
+    max-width: 400px;
+    border: 2px solid var(--primary);
+}
+
+h1 {
+    color: var(--accent);
+}
+
+p {
+    color: #555;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: none;
+    background-color: var(--primary);
+    color: #fff;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.1);
+    background-color: var(--accent);
+}
+
+/* === ESTILO NUEVO PARA LA FOTO === */
+.photo {
+    width: 150px;           /* Tamaño fijo */
+    height: 150px;          /* Tamaño fijo igual al ancho para que sea cuadrada */
+    object-fit: cover;      /* Esto es MÁGICO: evita que la foto se deforme si no es cuadrada */
+    border-radius: 50%;     /* La hace redonda */
+    border: 4px solid var(--primary); /* Un borde pastel bonito */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Una pequeña sombra */
+    margin-bottom: 1rem;    /* Espacio debajo de la foto */
+}
+
+/* El corazón animado */
+.heart {
+    position: absolute;
+    color: #ec4899;
+    top: -10px;
+    animation: fall linear forwards;
+    font-size: 20px;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(105vh);
+    }
+}
